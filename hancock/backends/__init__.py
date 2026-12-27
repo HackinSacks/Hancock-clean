@@ -16,4 +16,4 @@ def get_backend(settings: Settings | None = None) -> LLMBackend:
     return OllamaBackend(s)
 
 
-__all__ = ["LLMBackend", "get_backend", "OllamaBackend", "NvidiaBackend", "OpenAIBackend"]
+__all__ = ["LLMBackend", "NvidiaBackend", "OllamaBackend", "OpenAIBackend", "get_backend"]

@@ -91,6 +91,18 @@ tail -f outputs/hancock-lora/train.log
 nvidia-smi -l 5
 ```
 
+## Development & CI
+
+```bash
+pip install -r requirements.txt && pip install -e .
+pip install ruff
+ruff check .   # lint
+pytest -q      # tests (no LLM backend or network required)
+```
+
+`.github/workflows/ci.yml` runs `ruff check .` and `pytest -q` on Python 3.10–3.13 for
+every push to `main` and every pull request. See `SECURITY.md` for vulnerability reporting.
+
 ## License
 
 Apache-2.0 — see `LICENSE`.

@@ -5,9 +5,9 @@ import asyncio
 
 import uvicorn
 
+from hancock.backends import get_backend
 from hancock.config import get_settings
 from hancock.modes import normalize_mode, system_prompt
-from hancock.backends import get_backend
 
 
 def build_parser() -> argparse.ArgumentParser:

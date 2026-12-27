@@ -264,7 +264,9 @@ async def webhook(request: Request, body: WebhookBody) -> dict[str, Any]:
         sig = request.headers.get("X-Hancock-Signature", "")
         raw = await request.body()
         expected = "sha256=" + hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(sig, expected):
+        # Compare bytes so a non-ASCII signature header yields 401 instead of a
+        # TypeError (hmac.compare_digest rejects non-ASCII str operands).
+        if not hmac.compare_digest(sig.encode("utf-8"), expected.encode("utf-8")):
             raise HTTPException(401, "Invalid webhook signature")
     alert_text = body.alert if isinstance(body.alert, str) else str(body.alert)
     prompt = (

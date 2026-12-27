@@ -124,13 +124,13 @@ def main() -> int:
         gradient_checkpointing=True,
     )
 
-    trainer_kwargs = dict(
-        model=model,
-        train_dataset=ds["train"],
-        eval_dataset=ds["test"],
-        peft_config=lora,
-        args=targs,
-    )
+    trainer_kwargs = {
+        "model": model,
+        "train_dataset": ds["train"],
+        "eval_dataset": ds["test"],
+        "peft_config": lora,
+        "args": targs,
+    }
     try:
         trainer = SFTTrainer(
             **trainer_kwargs,

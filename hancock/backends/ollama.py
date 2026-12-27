@@ -43,5 +43,5 @@ class OllamaBackend(LLMBackend):
                 ok = r.status_code == 200
                 models = [m.get("name") for m in (r.json().get("models") or [])] if ok else []
             return {"backend": self.name, "ok": ok, "models": models}
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - health probe reports any failure
             return {"backend": self.name, "ok": False, "error": str(exc)}

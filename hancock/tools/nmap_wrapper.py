@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
-from typing import Sequence
+from collections.abc import Sequence
 
 _SAFE_TARGET = re.compile(r"^[A-Za-z0-9_.:\-]+$")
 _ALLOWED_FLAGS = {
@@ -14,7 +14,8 @@ _ALLOWED_FLAGS = {
 
 
 def run_nmap(target: str, extra_flags: Sequence[str] | None = None, timeout: int = 120) -> str:
-    if not target or not _SAFE_TARGET.match(target):
+    # A target starting with "-" would be parsed by nmap as an option (e.g. "-oN").
+    if not target or target.startswith("-") or not _SAFE_TARGET.match(target):
         raise ValueError("invalid or missing target")
     flags: list[str] = []
     for f in extra_flags or ("-sV", "-T3"):

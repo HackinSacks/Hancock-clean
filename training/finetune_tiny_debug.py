@@ -29,7 +29,7 @@ def main() -> int:
 
         pipe_main(["--max-techniques", "5"])
 
-    rows = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()][:32]
+    rows = [json.loads(line) for line in DATA.read_text(encoding="utf-8").splitlines() if line.strip()][:32]
     model_name = "sshleifer/tiny-gpt2"
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     if tokenizer.pad_token is None:

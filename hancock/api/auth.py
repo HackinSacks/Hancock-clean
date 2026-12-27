@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hmac
 import time
 from collections import defaultdict, deque
 
@@ -38,5 +39,5 @@ async def require_auth(
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Unauthorized: Bearer token required")
     token = authorization.removeprefix("Bearer ").strip()
-    if token != expected:
+    if not hmac.compare_digest(token.encode("utf-8"), expected.encode("utf-8")):
         raise HTTPException(status_code=401, detail="Unauthorized")

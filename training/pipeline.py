@@ -63,7 +63,7 @@ def download_mitre(path: Path) -> dict:
         print(f"[pipeline] using cached {path}")
         return json.loads(path.read_text(encoding="utf-8"))
     print(f"[pipeline] downloading MITRE ATT&CK from {MITRE_URL}")
-    with urllib.request.urlopen(MITRE_URL, timeout=120) as resp:  # noqa: S310
+    with urllib.request.urlopen(MITRE_URL, timeout=120) as resp:
         data = resp.read()
     path.write_bytes(data)
     return json.loads(data.decode("utf-8"))
